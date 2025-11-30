@@ -1,0 +1,969 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report MustUnderstand="df" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:cl="http://schemas.microsoft.com/sqlserver/reporting/2010/01/componentdefinition" xmlns:df="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition/defaultfontfamily" xmlns:am="http://schemas.microsoft.com/sqlserver/reporting/authoringmetadata">
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>fb123c2d-5b94-44aa-9ec4-cf6bcb4c8347</rd:ReportID>
+  <am:AuthoringMetadata>
+    <am:CreatedBy>
+      <am:Name>PBIRB</am:Name>
+      <am:Version>15.7.1814.616</am:Version>
+    </am:CreatedBy>
+    <am:UpdatedBy>
+      <am:Name>PBIRB</am:Name>
+      <am:Version>15.7.1814.616</am:Version>
+    </am:UpdatedBy>
+    <am:LastModifiedTimestamp>2025-05-22T16:19:45.9315485Z</am:LastModifiedTimestamp>
+  </am:AuthoringMetadata>
+  <df:DefaultFontFamily>Segoe UI</df:DefaultFontFamily>
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="AdventureWorks2019">
+      <rd:SecurityType>Integrated</rd:SecurityType>
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString>Data Source=MADY\SQLDEVELOPER;Initial Catalog=AdventureWorks2019</ConnectString>
+        <IntegratedSecurity>true</IntegratedSecurity>
+      </ConnectionProperties>
+      <rd:DataSourceID>ae536f46-1ba2-484c-855f-bdb463266390</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="HumanResources">
+      <Query>
+        <DataSourceName>AdventureWorks2019</DataSourceName>
+        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
+        <CommandText>SELECT
+    emp.BusinessEntityID AS EmployeeID,
+    per.FirstName,
+    per.LastName,
+    dep.Name AS DepartmentName,
+    eph.Rate AS CurrentSalary,
+    eph.RateChangeDate
+FROM HumanResources.Employee emp
+JOIN HumanResources.EmployeeDepartmentHistory edh
+    ON emp.BusinessEntityID = edh.BusinessEntityID
+    AND edh.EndDate IS NULL
+JOIN HumanResources.Department dep
+    ON edh.DepartmentID = dep.DepartmentID
+JOIN HumanResources.EmployeePayHistory eph
+    ON emp.BusinessEntityID = eph.BusinessEntityID
+JOIN Person.Person per
+    ON emp.BusinessEntityID = per.BusinessEntityID
+WHERE eph.RateChangeDate = (
+    SELECT MAX(RateChangeDate)
+    FROM HumanResources.EmployeePayHistory
+    WHERE BusinessEntityID = emp.BusinessEntityID
+);</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="EmployeeID">
+          <rd:TypeName>System.Int32</rd:TypeName>
+          <DataField>EmployeeID</DataField>
+        </Field>
+        <Field Name="FirstName">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>FirstName</DataField>
+        </Field>
+        <Field Name="LastName">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>LastName</DataField>
+        </Field>
+        <Field Name="DepartmentName">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>DepartmentName</DataField>
+        </Field>
+        <Field Name="CurrentSalary">
+          <rd:TypeName>System.Decimal</rd:TypeName>
+          <DataField>CurrentSalary</DataField>
+        </Field>
+        <Field Name="RateChangeDate">
+          <rd:TypeName>System.DateTime</rd:TypeName>
+          <DataField>RateChangeDate</DataField>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Tablix Name="Tablix1">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn>
+                  <Width>1.00833in</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.88in</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.20333in</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.46667in</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.19167in</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.40833in</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.09167in</Width>
+                </TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>0.325in</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox2">
+                          <rd:DefaultName>Textbox2</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Employee ID</Value>
+                                  <Style>
+                                    <FontSize>11pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <Color>#666666</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <BottomBorder>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </BottomBorder>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox3">
+                          <rd:DefaultName>Textbox3</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>First Name</Value>
+                                  <Style>
+                                    <FontSize>11pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <Color>#666666</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <BottomBorder>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </BottomBorder>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox5">
+                          <rd:DefaultName>Textbox5</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Last Name</Value>
+                                  <Style>
+                                    <FontSize>11pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <Color>#666666</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <BottomBorder>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </BottomBorder>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox7">
+                          <rd:DefaultName>Textbox7</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Department</Value>
+                                  <Style>
+                                    <FontSize>11pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <Color>#666666</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <BottomBorder>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </BottomBorder>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox9">
+                          <rd:DefaultName>Textbox9</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Current Salary</Value>
+                                  <Style>
+                                    <FontSize>11pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <Format>'$'#,0.00;('$'#,0.00)</Format>
+                                    <Color>#666666</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <BottomBorder>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </BottomBorder>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox11">
+                          <rd:DefaultName>Textbox11</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Rate Change Date</Value>
+                                  <Style>
+                                    <FontSize>11pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <Format>d</Format>
+                                    <Color>#666666</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <BottomBorder>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </BottomBorder>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox19">
+                          <rd:DefaultName>Textbox19</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Rate Current?</Value>
+                                  <Style>
+                                    <FontSize>11pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <Color>#666666</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <BottomBorder>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </BottomBorder>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.41667in</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="EmployeeID">
+                          <rd:DefaultName>EmployeeID</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!EmployeeID.Value</Value>
+                                  <Style>
+                                    <FontWeight>Normal</FontWeight>
+                                    <Color>#333333</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <BackgroundColor>White</BackgroundColor>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="FirstName">
+                          <rd:DefaultName>FirstName</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!FirstName.Value</Value>
+                                  <Style>
+                                    <FontWeight>Normal</FontWeight>
+                                    <Color>#333333</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <BackgroundColor>White</BackgroundColor>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="LastName">
+                          <rd:DefaultName>LastName</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!LastName.Value</Value>
+                                  <Style>
+                                    <FontWeight>Normal</FontWeight>
+                                    <Color>#333333</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <BackgroundColor>White</BackgroundColor>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="DepartmentName">
+                          <rd:DefaultName>DepartmentName</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!DepartmentName.Value</Value>
+                                  <Style>
+                                    <FontWeight>Normal</FontWeight>
+                                    <Color>#333333</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <BackgroundColor>White</BackgroundColor>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="CurrentSalary">
+                          <rd:DefaultName>CurrentSalary</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!CurrentSalary.Value</Value>
+                                  <Style>
+                                    <FontWeight>Normal</FontWeight>
+                                    <Format>'$'#,0.00;('$'#,0.00)</Format>
+                                    <Color>#333333</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <BackgroundColor>White</BackgroundColor>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="RateChangeDate">
+                          <rd:DefaultName>RateChangeDate</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!RateChangeDate.Value</Value>
+                                  <Style>
+                                    <FontWeight>Normal</FontWeight>
+                                    <Format>d</Format>
+                                    <Color>#333333</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <BackgroundColor>=IIF(DateDiff("m", Fields!RateChangeDate.Value, Today()) &gt; 12, "DarkSalmon", "LightGreen")</BackgroundColor>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <GaugePanel Name="GaugePanel4">
+                          <StateIndicators>
+                            <StateIndicator Name="RateChangeNeeded">
+                              <GaugeInputValue>
+                                <Value>=DateDiff("m", Fields!RateChangeDate.Value, Today())</Value>
+                                <Multiplier>1</Multiplier>
+                                <DataElementOutput>NoOutput</DataElementOutput>
+                              </GaugeInputValue>
+                              <TransformationType>None</TransformationType>
+                              <TransformationScope>Tablix1</TransformationScope>
+                              <MinimumValue>
+                                <Value>NaN</Value>
+                                <Multiplier>1</Multiplier>
+                              </MinimumValue>
+                              <MaximumValue>
+                                <Value>NaN</Value>
+                                <Multiplier>1</Multiplier>
+                              </MaximumValue>
+                              <IndicatorStyle>None</IndicatorStyle>
+                              <IndicatorImage>
+                                <Source>External</Source>
+                                <Value />
+                              </IndicatorImage>
+                              <ScaleFactor>1</ScaleFactor>
+                              <IndicatorStates>
+                                <IndicatorState Name="ThreeSymbolCross">
+                                  <StartValue>
+                                    <Value>13</Value>
+                                    <Multiplier>1</Multiplier>
+                                  </StartValue>
+                                  <EndValue>
+                                    <Value>1000</Value>
+                                    <Multiplier>1</Multiplier>
+                                  </EndValue>
+                                  <Color>#c0433a</Color>
+                                  <ScaleFactor>1</ScaleFactor>
+                                  <IndicatorStyle>ThreeSymbolCross</IndicatorStyle>
+                                  <IndicatorImage>
+                                    <Source>External</Source>
+                                    <Value />
+                                  </IndicatorImage>
+                                </IndicatorState>
+                                <IndicatorState Name="ThreeSymbolCheck">
+                                  <StartValue>
+                                    <Value>-24</Value>
+                                    <Multiplier>1</Multiplier>
+                                  </StartValue>
+                                  <EndValue>
+                                    <Value>12</Value>
+                                    <Multiplier>1</Multiplier>
+                                  </EndValue>
+                                  <Color>#79c75b</Color>
+                                  <ScaleFactor>1</ScaleFactor>
+                                  <IndicatorStyle>ThreeSymbolCheck</IndicatorStyle>
+                                  <IndicatorImage>
+                                    <Source>External</Source>
+                                    <Value />
+                                  </IndicatorImage>
+                                </IndicatorState>
+                              </IndicatorStates>
+                              <Angle>0</Angle>
+                              <StateDataElementName />
+                              <rd:IconsSet>ThreeCircledSymbols</rd:IconsSet>
+                              <Style>
+                                <Border>
+                                  <Style>None</Style>
+                                </Border>
+                                <ShadowOffset>0pt</ShadowOffset>
+                              </Style>
+                              <Top>4</Top>
+                              <Left>4</Left>
+                              <Height>92</Height>
+                              <Width>92</Width>
+                              <ToolTip>=IIF(DateDiff("m", Fields!RateChangeDate.Value, Today()) &gt; 12, "Raise overdue", "Raise current")</ToolTip>
+                            </StateIndicator>
+                          </StateIndicators>
+                          <AutoLayout>true</AutoLayout>
+                          <BackFrame>
+                            <Style>
+                              <Border>
+                                <Style>None</Style>
+                              </Border>
+                              <BackgroundColor>Gainsboro</BackgroundColor>
+                              <BackgroundGradientType>None</BackgroundGradientType>
+                              <BackgroundGradientEndColor>Gray</BackgroundGradientEndColor>
+                              <BackgroundHatchType>None</BackgroundHatchType>
+                              <ShadowOffset>0pt</ShadowOffset>
+                            </Style>
+                            <FrameBackground>
+                              <Style>
+                                <BackgroundColor>Silver</BackgroundColor>
+                                <BackgroundGradientType>DiagonalLeft</BackgroundGradientType>
+                                <BackgroundGradientEndColor>Gray</BackgroundGradientEndColor>
+                                <BackgroundHatchType>None</BackgroundHatchType>
+                              </Style>
+                            </FrameBackground>
+                            <FrameImage>
+                              <Source>External</Source>
+                              <Value />
+                            </FrameImage>
+                          </BackFrame>
+                          <TopImage>
+                            <Source>External</Source>
+                            <Value />
+                          </TopImage>
+                          <DataSetName>HumanResources</DataSetName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>None</Style>
+                            </Border>
+                            <BackgroundColor>White</BackgroundColor>
+                          </Style>
+                        </GaugePanel>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy>
+              <TablixMembers>
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+              </TablixMembers>
+            </TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember>
+                  <KeepWithGroup>After</KeepWithGroup>
+                </TablixMember>
+                <TablixMember>
+                  <Group Name="Details" />
+                </TablixMember>
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <DataSetName>HumanResources</DataSetName>
+            <SortExpressions>
+              <SortExpression>
+                <Value>=Switch(
+    Parameters!SortBy.Value = "FirstName", Fields!FirstName.Value,
+    Parameters!SortBy.Value = "LastName", Fields!LastName.Value,
+    Parameters!SortBy.Value = "EmployeeID", Fields!EmployeeID.Value
+)</Value>
+              </SortExpression>
+            </SortExpressions>
+            <Top>1.33333in</Top>
+            <Left>0.1in</Left>
+            <Height>0.74167in</Height>
+            <Width>8.25in</Width>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+            </Style>
+          </Tablix>
+          <Textbox Name="ReportTitle">
+            <rd:WatermarkTextbox>Title</rd:WatermarkTextbox>
+            <rd:DefaultName>ReportTitle</rd:DefaultName>
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Employee Salary History</Value>
+                    <Style>
+                      <FontFamily>Segoe UI Light</FontFamily>
+                      <FontSize>28pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Center</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Left>2.00222in</Left>
+            <Height>0.99167in</Height>
+            <Width>4.44556in</Width>
+            <ZIndex>1</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <BackgroundColor>Turquoise</BackgroundColor>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Image Name="AdventureWorksLogo">
+            <Source>Embedded</Source>
+            <Value>AdventureWorksLogo</Value>
+            <Sizing>FitProportional</Sizing>
+            <ActionInfo>
+              <Actions>
+                <Action>
+                  <Hyperlink>https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure?view=sql-server-ver16&amp;tabs=ssms</Hyperlink>
+                </Action>
+              </Actions>
+            </ActionInfo>
+            <Left>0.1in</Left>
+            <Height>0.99167in</Height>
+            <Width>1.88833in</Width>
+            <ZIndex>2</ZIndex>
+            <ToolTip>Link to external website</ToolTip>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+            </Style>
+          </Image>
+          <Image Name="AdventureWorksLogo2">
+            <Source>Embedded</Source>
+            <Value>AdventureWorksLogo</Value>
+            <Sizing>FitProportional</Sizing>
+            <ActionInfo>
+              <Actions>
+                <Action>
+                  <Hyperlink>https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure?view=sql-server-ver16&amp;tabs=ssms</Hyperlink>
+                </Action>
+              </Actions>
+            </ActionInfo>
+            <Left>6.46167in</Left>
+            <Height>0.99167in</Height>
+            <Width>1.88833in</Width>
+            <ZIndex>3</ZIndex>
+            <ToolTip>Link to external website</ToolTip>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+            </Style>
+          </Image>
+        </ReportItems>
+        <Height>3.28333in</Height>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+        </Style>
+      </Body>
+      <Width>8.45833in</Width>
+      <Page>
+        <PageFooter>
+          <Height>1.64167in</Height>
+          <PrintOnFirstPage>true</PrintOnFirstPage>
+          <PrintOnLastPage>true</PrintOnLastPage>
+          <ReportItems>
+            <Textbox Name="ExecutionTime">
+              <rd:DefaultName>ExecutionTime</rd:DefaultName>
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Globals!ExecutionTime</Value>
+                      <Style />
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Right</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.2in</Top>
+              <Left>6.35in</Left>
+              <Height>0.25in</Height>
+              <Width>2in</Width>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <PaddingLeft>2pt</PaddingLeft>
+                <PaddingRight>2pt</PaddingRight>
+                <PaddingTop>2pt</PaddingTop>
+                <PaddingBottom>2pt</PaddingBottom>
+              </Style>
+            </Textbox>
+          </ReportItems>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+          </Style>
+        </PageFooter>
+        <LeftMargin>1in</LeftMargin>
+        <RightMargin>1in</RightMargin>
+        <TopMargin>1in</TopMargin>
+        <BottomMargin>1in</BottomMargin>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="SortBy">
+      <DataType>String</DataType>
+      <Prompt>Sort By:</Prompt>
+      <ValidValues>
+        <ParameterValues>
+          <ParameterValue>
+            <Value>FirstName</Value>
+            <Label>First Name</Label>
+          </ParameterValue>
+          <ParameterValue>
+            <Value>LastName</Value>
+            <Label>Last Name</Label>
+          </ParameterValue>
+          <ParameterValue>
+            <Value>Employee ID</Value>
+            <Label>Employee ID</Label>
+          </ParameterValue>
+        </ParameterValues>
+      </ValidValues>
+      <cl:ComponentMetadata>
+        <cl:HideUpdateNotifications>true</cl:HideUpdateNotifications>
+      </cl:ComponentMetadata>
+    </ReportParameter>
+  </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>4</NumberOfColumns>
+      <NumberOfRows>2</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>SortBy</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
+  <EmbeddedImages>
+    <EmbeddedImage Name="AdventureWorksLogo">
+      <MIMEType>image/png</MIMEType>
+      <ImageData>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</ImageData>
+    </EmbeddedImage>
+  </EmbeddedImages>
+</Report>
